@@ -1,2 +1,4 @@
 # TimeMark-Generator-Pro
-Edit foto polos jadi TimeMark 
+Edit Foto Polos Jadi TimeMark 
+Manipulasi Foto Polos
+Langsung Bisa Jalan di Chrome
