@@ -200,63 +200,113 @@
                 <input type="checkbox" id="showSideCode" checked class="w-5 h-5 accent-amber-500">
             </div>
 
-            <!-- TRANSPARANSI -->
-            <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700/60 space-y-2">
-                <div class="flex justify-between text-xs text-slate-300 font-semibold">
-                    <label for="accuracyOpacityRange">Transparansi Foto 100% akurat</label>
-                    <span id="accuracyOpacityVal">70%</span>
+            <!-- LOGO PERUSAHAAN DI ATAS JAM -->
+            <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700/60 space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-sm font-semibold block">Tampilkan Logo PT. DAV</span>
+                        <span class="text-xs text-slate-400">Logo vektor otomatis di atas jam</span>
+                    </div>
+
+                    <input type="checkbox" id="showCompanyLogo" checked class="w-5 h-5 accent-amber-500">
                 </div>
 
-                <input type="range" id="accuracyOpacityRange" min="0" max="1" step="0.05" value="0.7" class="w-full cursor-pointer">
+                <div class="pt-2 border-t border-slate-700/60 space-y-2">
+                    <label for="customLogoInput" class="block text-xs text-slate-300 font-medium">
+                        Ganti Logo Perusahaan (Opsional)
+                    </label>
+                    <input type="file" id="customLogoInput" accept="image/*"
+                        class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-700 file:text-slate-100 hover:file:bg-slate-600 cursor-pointer">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="customLogoStatus" class="text-[11px] text-slate-400 truncate">
+                            Default: Logo PT. DAV TECH
+                        </span>
+                        <button type="button" id="resetCompanyLogoBtn"
+                            class="hidden text-[11px] font-semibold text-amber-400 hover:text-amber-300 whitespace-nowrap">
+                            Reset ke Default
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <!-- POSISI X/Y -->
+            <!-- PENGATURAN POSISI, UKURAN & TRANSPARANSI -->
             <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700/60 space-y-3">
-                <h3 class="text-sm font-semibold text-amber-400">Pengatur Posisi Stempel</h3>
+                <h3 class="text-sm font-semibold text-amber-400">Pengaturan Posisi, Ukuran &amp; Transparansi</h3>
 
-                <div>
-                    <div class="flex justify-between text-xs text-slate-400 mb-1">
-                        <label for="offsetXRange">Geser Kiri / Kanan</label>
-                        <span id="offsetXVal">0 px</span>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <label for="offsetXRange">Posisi X</label>
+                            <span id="offsetXVal" class="text-amber-400 font-semibold">-31 px</span>
+                        </div>
+                        <input type="range" id="offsetXRange" min="-300" max="300" step="1" value="-31" class="w-full">
                     </div>
-                    <input type="range" id="offsetXRange" min="-300" max="300" step="5" value="-30" class="w-full cursor-pointer">
+
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <label for="offsetYRange">Posisi Y</label>
+                            <span id="offsetYVal" class="text-amber-400 font-semibold">31 px</span>
+                        </div>
+                        <input type="range" id="offsetYRange" min="-300" max="300" step="1" value="31" class="w-full">
+                    </div>
                 </div>
 
                 <div>
-                    <div class="flex justify-between text-xs text-slate-400 mb-1">
-                        <label for="offsetYRange">Geser Atas / Bawah</label>
-                        <span id="offsetYVal">25 px</span>
-                    </div>
-                    <input type="range" id="offsetYRange" min="-300" max="300" step="5" value="25" class="w-full cursor-pointer">
-                </div>
-            </div>
-
-            <!-- PENGATURAN UKURAN -->
-            <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700/60 space-y-3">
-                <h3 class="text-sm font-semibold text-amber-400">Pengaturan Ukuran Teks</h3>
-
-                <div>
-                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                    <div class="flex justify-between text-xs text-slate-300 mb-1">
                         <label for="timeScaleRange">Ukuran Jam Besar</label>
-                        <span id="timeSizeVal">0.7x</span>
+                        <span id="timeSizeVal" class="text-amber-400 font-semibold">1.0x</span>
                     </div>
-                    <input type="range" id="timeScaleRange" min="0.5" max="2" step="0.1" value="0.5" class="w-full cursor-pointer">
+                    <input type="range" id="timeScaleRange" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full">
                 </div>
 
                 <div>
-                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                    <div class="flex justify-between text-xs text-slate-300 mb-1">
                         <label for="dateScaleRange">Ukuran Tanggal &amp; Hari</label>
-                        <span id="dateSizeVal">0.7x</span>
+                        <span id="dateSizeVal" class="text-amber-400 font-semibold">1.0x</span>
                     </div>
-                    <input type="range" id="dateScaleRange" min="0.5" max="2" step="0.1" value="0.7" class="w-full cursor-pointer">
+                    <input type="range" id="dateScaleRange" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full">
                 </div>
 
                 <div>
-                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                    <div class="flex justify-between text-xs text-slate-300 mb-1">
                         <label for="textScaleRange">Ukuran Alamat &amp; Kodepos</label>
-                        <span id="textSizeVal">0.7x</span>
+                        <span id="textSizeVal" class="text-amber-400 font-semibold">1.0x</span>
                     </div>
-                    <input type="range" id="textScaleRange" min="0.5" max="2" step="0.1" value="0.7" class="w-full cursor-pointer">
+                    <input type="range" id="textScaleRange" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-700/60">
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <label for="companyLogoScaleRange">Lebar Logo PT. DAV</label>
+                            <span id="companyLogoSizeVal" class="text-amber-400 font-semibold">0.5x</span>
+                        </div>
+                        <input type="range" id="companyLogoScaleRange" min="0.2" max="2.0" step="0.1" value="0.5" class="w-full">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <label for="companyLogoHeightScaleRange">Tinggi Logo PT. DAV</label>
+                            <span id="companyLogoHeightSizeVal" class="text-amber-400 font-semibold">1.0x</span>
+                        </div>
+                        <input type="range" id="companyLogoHeightScaleRange" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs text-slate-300 mb-1">
+                        <label for="companyLogoOpacityRange">Transparansi Logo PT. DAV</label>
+                        <span id="companyLogoOpacityVal" class="text-amber-400 font-semibold">70%</span>
+                    </div>
+                    <input type="range" id="companyLogoOpacityRange" min="0.1" max="1.0" step="0.05" value="0.7" class="w-full">
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs text-slate-300 mb-1">
+                        <label for="accuracyOpacityRange">Transparansi "Foto 100% akurat"</label>
+                        <span id="accuracyOpacityVal" class="text-amber-400 font-semibold">100%</span>
+                    </div>
+                    <input type="range" id="accuracyOpacityRange" min="0.1" max="1.0" step="0.05" value="1.0" class="w-full">
                 </div>
             </div>
 
@@ -296,8 +346,19 @@
     const fontFamilyText = $('fontFamilyText');
 
     const showSideCode = $('showSideCode');
+    const showCompanyLogo = $('showCompanyLogo');
+    const customLogoInput = $('customLogoInput');
+    const customLogoStatus = $('customLogoStatus');
+    const resetCompanyLogoBtn = $('resetCompanyLogoBtn');
     const accuracyOpacityRange = $('accuracyOpacityRange');
     const accuracyOpacityVal = $('accuracyOpacityVal');
+
+    const companyLogoScaleRange = $('companyLogoScaleRange');
+    const companyLogoHeightScaleRange = $('companyLogoHeightScaleRange');
+    const companyLogoOpacityRange = $('companyLogoOpacityRange');
+    const companyLogoSizeVal = $('companyLogoSizeVal');
+    const companyLogoHeightSizeVal = $('companyLogoHeightSizeVal');
+    const companyLogoOpacityVal = $('companyLogoOpacityVal');
 
     const offsetXRange = $('offsetXRange');
     const offsetYRange = $('offsetYRange');
@@ -318,6 +379,7 @@
     const ctx = canvas.getContext('2d');
 
     let uploadedImage = null;
+    let customCompanyLogo = null;
     let originalFileSize = 0;
     let originalFileType = 'image/jpeg';
     let currentSideCode = '36YWTKRDHRR3E2';
@@ -420,11 +482,52 @@
     });
 
     // INPUT DAN SLIDER
+    customLogoInput.addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            customLogoStatus.textContent = 'File bukan gambar valid. Menggunakan default.';
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+            const img = new Image();
+            img.onload = async function () {
+                customCompanyLogo = img;
+                customLogoStatus.textContent = `Logo kustom: ${file.name}`;
+                resetCompanyLogoBtn.classList.remove('hidden');
+                if (uploadedImage) {
+                    await waitForFonts();
+                    drawCanvas();
+                }
+            };
+            img.onerror = function () {
+                customLogoStatus.textContent = 'Logo gagal dimuat. Menggunakan default.';
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    resetCompanyLogoBtn.addEventListener('click', async function () {
+        customCompanyLogo = null;
+        customLogoInput.value = '';
+        customLogoStatus.textContent = 'Default: Logo PT. DAV TECH';
+        resetCompanyLogoBtn.classList.add('hidden');
+        if (uploadedImage) {
+            await waitForFonts();
+            drawCanvas();
+        }
+    });
+
     const inputs = [
         inputDate, inputTime,
         inputLocation1, inputLocation2, inputLocation3, inputLocation4, inputCoord,
         logoColor, fontFamilyTime, fontFamilyText,
-        showSideCode, accuracyOpacityRange,
+        showSideCode, showCompanyLogo, accuracyOpacityRange,
+        companyLogoScaleRange, companyLogoHeightScaleRange, companyLogoOpacityRange,
         offsetXRange, offsetYRange,
         timeScaleRange, dateScaleRange, textScaleRange
     ];
@@ -443,9 +546,12 @@
         timeSizeVal.textContent = Number(timeScaleRange.value).toFixed(1) + 'x';
         dateSizeVal.textContent = Number(dateScaleRange.value).toFixed(1) + 'x';
         textSizeVal.textContent = Number(textScaleRange.value).toFixed(1) + 'x';
-
+        companyLogoSizeVal.textContent = Number(companyLogoScaleRange.value).toFixed(1) + 'x';
+        companyLogoHeightSizeVal.textContent = Number(companyLogoHeightScaleRange.value).toFixed(1) + 'x';
         accuracyOpacityVal.textContent =
             Math.round(Number(accuracyOpacityRange.value) * 100) + '%';
+        companyLogoOpacityVal.textContent =
+            Math.round(Number(companyLogoOpacityRange.value) * 100) + '%';
 
         offsetXVal.textContent = offsetXRange.value + ' px';
         offsetYVal.textContent = offsetYRange.value + ' px';
@@ -509,22 +615,177 @@
     function drawSideCode(w, h, scale, fontText) {
         if (!showSideCode.checked) return;
 
-        ctx.save();
-        ctx.translate(w - 18 * scale, h / 2);
-        ctx.rotate(-Math.PI / 2);
+        const sideText = `${currentSideCode}   Timemark Verified`;
+        const fontSize = Math.max(1, Math.round(13 * scale));
 
-        ctx.font = `${Math.max(1, Math.round(12 * scale))}px ${fontText}`;
-        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.save();
+        // Posisikan mepet di tepi kanan tanpa terpotong
+        ctx.translate(w - 6 * scale, h / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.font = `600 ${fontSize}px ${fontText}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = Math.max(1, 2 * scale);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+        ctx.fillText(sideText, 0, 0);
+        ctx.restore();
+    }
+
+    // GAMBAR LOGO PT. DAV TECH INDONESIA (ATAU LOGO KUSTOM) DI ATAS JAM
+    function drawCompanyLogo(x, bottomY, targetWidth) {
+        if (!showCompanyLogo.checked) return;
+
+        const logoScale = Number(companyLogoScaleRange.value);
+        const logoHeightScale = Number(companyLogoHeightScaleRange.value);
+        const logoOpacity = Number(companyLogoOpacityRange.value);
+
+        // Jika pengguna mengunggah logo kustom, gambar logo tersebut
+        if (customCompanyLogo) {
+            const naturalRatio = customCompanyLogo.naturalWidth > 0
+                ? customCompanyLogo.naturalHeight / customCompanyLogo.naturalWidth
+                : (175 / 320);
+            const boxW = Math.max(40, targetWidth * logoScale);
+            const boxH = Math.max(20, boxW * naturalRatio * logoHeightScale);
+            const topY = bottomY - boxH;
+
+            ctx.save();
+            ctx.globalAlpha = logoOpacity;
+            ctx.drawImage(customCompanyLogo, x, topY, boxW, boxH);
+            ctx.restore();
+            return;
+        }
+
+        const aspect = 175 / 320;
+        const boxW = Math.max(40, targetWidth * logoScale);
+        const boxH = Math.max(20, boxW * aspect * logoHeightScale);
+        const topY = bottomY - boxH;
+        const r = Math.min(boxW, boxH) * 0.16;
+
+        ctx.save();
+        ctx.globalAlpha = logoOpacity;
+        ctx.translate(x, topY);
+
+        // Kotak hitam rounded dengan border abu-abu tipis sesuai referensi
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(boxW - r, 0);
+        ctx.quadraticCurveTo(boxW, 0, boxW, r);
+        ctx.lineTo(boxW, boxH - r);
+        ctx.quadraticCurveTo(boxW, boxH, boxW - r, boxH);
+        ctx.lineTo(r, boxH);
+        ctx.quadraticCurveTo(0, boxH, 0, boxH - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+
+        ctx.fillStyle = '#030303';
+        ctx.fill();
+        ctx.lineWidth = Math.max(1.2, boxW * 0.007);
+        ctx.strokeStyle = '#9aa8aa';
+        ctx.stroke();
+
+        // Skala koordinat internal 320 x 175
+        const sx = boxW / 320;
+        const sy = boxH / 175;
+        ctx.save();
+        ctx.scale(sx, sy);
+
+        const fg = '#8da1a4';
+        ctx.fillStyle = fg;
+
+        // 1. HURUF "D" KIRI (segitiga terbalik dengan sudut membulat & potongan panah miring ke kanan atas)
+        ctx.beginPath();
+        ctx.moveTo(64, 24);
+        ctx.lineTo(136, 24);
+        ctx.quadraticCurveTo(148, 24, 144, 36);
+        ctx.lineTo(116, 108);
+        ctx.quadraticCurveTo(112, 118, 102, 116);
+        ctx.quadraticCurveTo(96, 115, 92, 106);
+        ctx.lineTo(56, 36);
+        ctx.quadraticCurveTo(51, 24, 64, 24);
+        ctx.closePath();
+        ctx.fill();
+
+        // Potongan negatif di dalam huruf "D" (membentuk arah panah miring ke kanan atas)
+        ctx.fillStyle = '#030303';
+        ctx.beginPath();
+        ctx.moveTo(64, 68);
+        ctx.lineTo(88, 52);
+        ctx.lineTo(94, 42);
+        ctx.lineTo(118, 48);
+        ctx.lineTo(110, 72);
+        ctx.lineTo(100, 65);
+        ctx.lineTo(76, 82);
+        ctx.closePath();
+        ctx.fill();
+
+        // Potongan segitiga kecil di tengah bawah "D" agar siluet sama persis dengan referensi
+        ctx.beginPath();
+        ctx.moveTo(86, 44);
+        ctx.lineTo(115, 44);
+        ctx.lineTo(104, 68);
+        ctx.lineTo(95, 58);
+        ctx.closePath();
+        ctx.fill();
+
+        // 2. HURUF "A" TENGAH (segitiga menghadap atas dengan sudut membulat)
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.moveTo(150, 29);
+        ctx.quadraticCurveTo(158, 18, 166, 29);
+        ctx.lineTo(205, 106);
+        ctx.quadraticCurveTo(209, 116, 198, 116);
+        ctx.lineTo(118, 116);
+        ctx.quadraticCurveTo(107, 116, 111, 106);
+        ctx.closePath();
+        ctx.fill();
+
+        // Potongan panah ke atas di dalam huruf "A"
+        ctx.fillStyle = '#030303';
+        ctx.beginPath();
+        ctx.moveTo(158, 54);
+        ctx.lineTo(180, 92);
+        ctx.lineTo(166, 92);
+        ctx.lineTo(166, 118);
+        ctx.lineTo(150, 118);
+        ctx.lineTo(150, 92);
+        ctx.lineTo(136, 92);
+        ctx.closePath();
+        ctx.fill();
+        // 3. HURUF "V" KANAN (cerminan huruf "A" di tengah yang dibalik ke bawah)
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.moveTo(210, 111);
+        ctx.quadraticCurveTo(218, 122, 226, 111);
+        ctx.lineTo(265, 34);
+        ctx.quadraticCurveTo(269, 24, 258, 24);
+        ctx.lineTo(178, 24);
+        ctx.quadraticCurveTo(167, 24, 171, 34);
+        ctx.closePath();
+        ctx.fill();
+
+        // Potongan panah ke bawah di dalam huruf "V" (cerminan potongan panah huruf "A")
+        ctx.fillStyle = '#030303';
+        ctx.beginPath();
+        ctx.moveTo(218, 86);
+        ctx.lineTo(240, 48);
+        ctx.lineTo(226, 48);
+        ctx.lineTo(226, 22);
+        ctx.lineTo(210, 22);
+        ctx.lineTo(210, 48);
+        ctx.lineTo(196, 48);
+        ctx.closePath();
+        ctx.fill();
+
+        // Teks bawah: PT. DAV TECH INDONESIA (warna abu-abu kebiruan terang seperti referensi)
+        ctx.fillStyle = '#9db0b8';
+        ctx.font = '700 22px Arial, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
+        ctx.fillText('PT. DAV TECH INDONESIA', 160, 146);
 
-        ctx.fillText(
-            `© ${currentSideCode} Timemark Verified`,
-            0,
-            0,
-            Math.max(20, h - 80 * scale)
-        );
-
+        ctx.restore();
         ctx.restore();
     }
 
@@ -674,6 +935,18 @@
         );
 
         ctx.fillText(dayText, rightTextX, lineYEnd);
+
+        // LOGO PT. DAV TECH INDONESIA DI ATAS JAM (ukuran menyesuaikan lebar blok tulisan di bawahnya)
+        const rightTextWidth = Math.max(
+            ctx.measureText(dateText).width,
+            ctx.measureText(dayText).width
+        );
+        const stampHeaderWidth = Math.max(
+            timeTextWidth + 16 * scale + rightTextWidth + 16 * scale,
+            220 * scale
+        );
+        const logoBottomY = timeBaselineY - timeFontSize * 0.85;
+        drawCompanyLogo(marginX, logoBottomY, stampHeaderWidth);
 
         // ALAMAT BARIS 1 - 4
         ctx.font = `400 ${locFontSize}px ${fontText}`;
