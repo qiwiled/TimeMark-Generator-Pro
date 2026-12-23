@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#00a82d">
+    <title>Timemark Absensi Generator By Qiwiled</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', 'Roboto', sans-serif;
+        }
+
+        input, select, button {
+            font-family: 'Inter', 'Roboto', sans-serif;
+        }
+
+        #photoCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        input[type="range"] {
+            accent-color: #16a34a;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col items-center py-8 px-4">
+
+<div class="max-w-5xl w-full bg-slate-800 rounded-2xl shadow-2xl p-6 md:p-8 border border-slate-700">
+
+    <!-- JUDUL -->
+    <h1 class="text-2xl md:text-3xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-green-500">
+        Timemark Absensi Generator By Qiwiled
+    </h1>
+
+    <p class="text-slate-400 text-sm mb-6 pb-4 border-b border-slate-700">
+        Disesuaikan dengan foto referensi: badge status (Absen Masuk / Absen Pulang), jam biru dalam kotak putih,
+        garis vertikal sesuai mode, format tanggal lengkap, alamat, peta mini kiri atas, dan footer verifikasi.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- PANEL KONTROL -->
+        <div class="space-y-4">
+
+            <!-- UPLOAD FOTO -->
+            <div>
+                <label for="imageInput" class="block text-sm font-medium text-slate-300 mb-1">
+                    Pilih Foto Utama
+                </label>
+                <input type="file" id="imageInput" accept="image/*"
+                    class="block w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-emerald-500 file:text-slate-950 hover:file:bg-emerald-400 cursor-pointer">
+            </div>
+
+            <!-- PILIHAN CEPAT ABSEN MASUK / ABSEN PULANG -->
+            <div>
+                <label class="block text-sm text-slate-300 mb-1.5">Mode Absen</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="btnModeMasuk"
+                        class="py-2.5 px-3 rounded-xl text-sm font-bold border transition bg-[#009a29] border-emerald-400 text-white shadow-md">
+                        Absen Masuk
+                    </button>
+                    <button type="button" id="btnModePulang"
+                        class="py-2.5 px-3 rounded-xl text-sm font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:border-blue-500 hover:text-blue-400">
+                        Absen Pulang
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATUS BADGE & JAM -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="inputStatus" class="block text-sm text-slate-300 mb-1">Teks Badge Status</label>
+                    <input type="text" id="inputStatus" value="Absen Masuk"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200">
+                </div>
+
+                <div>
+                    <label for="inputTime" class="block text-sm text-slate-300 mb-1">Jam (4 digit)</label>
+                    <input type="text" id="inputTime" value="" placeholder="Contoh: 1849" maxlength="4" inputmode="numeric"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200">
+                </div>
+            </div>
+
+            <!-- PENGATURAN ABSEN PULANG (BERTUGAS & KERJA OTOMATIS) -->
+            <div id="pulangPanel" class="hidden bg-blue-950/40 p-4 rounded-xl border border-blue-500/40 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-semibold text-blue-300">Banner Absen Pulang (Bawah)</h3>
+                    <span id="workDurationPreview" class="text-xs font-bold text-blue-200 bg-blue-600/40 px-2.5 py-0.5 rounded-full">
+                        Kerja: -
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="inputDutyStart" class="block text-xs text-slate-300 mb-1">Bertugas Mulai (4 digit)</label>
+                        <input type="text" id="inputDutyStart" value="" placeholder="Contoh: 0655" maxlength="4" inputmode="numeric"
+                            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-slate-200 font-mono">
+                    </div>
+                    <div>
+                        <label for="inputDutyEnd" class="block text-xs text-slate-300 mb-1">Bertugas Selesai (4 digit)</label>
+                        <input type="text" id="inputDutyEnd" value="" placeholder="Contoh: 1901" maxlength="4" inputmode="numeric"
+                            class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-slate-200 font-mono">
+                    </div>
+                </div>
+            </div>
+
+            <!-- TANGGAL (HARI OTOMATIS) -->
+            <div>
+                <div class="flex items-center justify-between mb-1">
+                    <label for="inputDate" class="block text-sm text-slate-300">Tanggal (Format Lengkap Otomatis)</label>
+                    <span id="autoDatePreview" class="text-xs font-semibold text-emerald-400"></span>
+                </div>
+                <input type="date" id="inputDate" value=""
+                    class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200">
+            </div>
+
+            <!-- ALAMAT (4 BARIS SESUAI FOTO) -->
+            <div class="space-y-2.5">
+                <div>
+                    <label for="inputLocation1" class="block text-xs text-slate-300 mb-1">Alamat Baris 1</label>
+                    <input type="text" id="inputLocation1"
+                        value="Nippon Express Mitra Karawanag Logistics"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200">
+                </div>
+
+                <div>
+                    <label for="inputLocation2" class="block text-xs text-slate-300 mb-1">Alamat Baris 2</label>
+                    <input type="text" id="inputLocation2"
+                        value="Center, Jl. Mitra Timur V Blok D No.34-36,"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200">
+                </div>
+
+                <div>
+                    <label for="inputLocation3" class="block text-xs text-slate-300 mb-1">Alamat Baris 3</label>
+                    <input type="text" id="inputLocation3"
+                        value="Parungmulya, Ciampel, Karawang, Jawa"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200">
+                </div>
+
+                <div>
+                    <label for="inputLocation4" class="block text-xs text-slate-300 mb-1">Alamat Baris 4</label>
+                    <input type="text" id="inputLocation4"
+                        value="Barat, 41363"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200">
+                </div>
+            </div>
+
+            <!-- TEKS FOOTER & WARNA BADGE -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="badgeColor" class="block text-sm text-slate-300 mb-1">Warna Badge</label>
+                    <select id="badgeColor"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200">
+                        <option value="#009a29" selected>Hijau (Absen Masuk)</option>
+                        <option value="#2563eb">Biru (Absen Pulang)</option>
+                        <option value="#ea580c">Oranye</option>
+                        <option value="#dc2626">Merah</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="logoColor" class="block text-sm text-slate-300 mb-1">Warna Logo TimeMark</label>
+                    <select id="logoColor"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200">
+                        <option value="dual" selected>Time Kuning + mark Putih</option>
+                        <option value="yellow">Semua Kuning</option>
+                        <option value="white">Semua Putih</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- FOOTER TEXT -->
+            <div>
+                <label for="inputFooterText" class="block text-xs text-slate-300 mb-1">Teks Footer Verifikasi</label>
+                <input type="text" id="inputFooterText"
+                    value="Timemark menjamin keaslian waktu"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200">
+            </div>
+
+            <!-- PENGATURAN PETA MINI KIRI ATAS -->
+            <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700/60 space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-sm font-semibold block">Tampilkan Peta Mini (Kiri Atas)</span>
+                        <span class="text-xs text-slate-400">Menampilkan kotak peta seperti di foto</span>
+                    </div>
+                    <input type="checkbox" id="showMiniMap" checked class="w-5 h-5 accent-emerald-500">
+                </div>
+
+                <div class="pt-2 border-t border-slate-700/60 space-y-2">
+                    <label for="mapLabelInput" class="block text-xs text-slate-300">Label Lokasi di Peta Default</label>
+                    <input type="text" id="mapLabelInput" value="PT Gulbrar Technologies Indo"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+
+                    <label for="customMapInput" class="block text-xs text-slate-300 pt-1">Ganti dengan Screenshot Peta Sendiri (Opsional)</label>
+                    <input type="file" id="customMapInput" accept="image/*"
+                        class="block w-full text-xs text-slate-400 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-700 file:text-slate-100 hover:file:bg-slate-600 cursor-pointer">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="customMapStatus" class="text-[11px] text-slate-400 truncate">Default: Peta ilustrasi vektor</span>
+                        <button type="button" id="resetMapBtn"
+                            class="hidden text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 whitespace-nowrap">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WATERMARK SAMPING -->
+            <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700/60 space-y-2">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-sm font-semibold block">Tampilkan Kode di Samping</span>
+                        <span class="text-xs text-slate-400">Watermark vertikal di tepi kanan foto</span>
+                    </div>
+                    <input type="checkbox" id="showSideCode" checked class="w-5 h-5 accent-emerald-500">
+                </div>
+                <div>
+                    <label for="inputSideCode" class="block text-xs text-slate-400 mb-1">Kode Verifikasi (Otomatis Sistem)</label>
+                    <input type="text" id="inputSideCode" value="GYWN3MXN63YP2T" readonly
+                        class="w-full bg-slate-900/70 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-300 font-mono cursor-not-allowed select-all">
+                </div>
+            </div>
+
+            <!-- PENGATURAN POSISI & UKURAN -->
+            <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-700/60 space-y-3">
+                <h3 class="text-sm font-semibold text-emerald-400">Pengaturan Posisi &amp; Ukuran Stempel</h3>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <label for="offsetXRange">Posisi X</label>
+                            <span id="offsetXVal" class="text-emerald-400 font-semibold">0 px</span>
+                        </div>
+                        <input type="range" id="offsetXRange" min="-200" max="200" step="1" value="0" class="w-full">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <label for="offsetYRange">Posisi Y</label>
+                            <span id="offsetYVal" class="text-emerald-400 font-semibold">0 px</span>
+                        </div>
+                        <input type="range" id="offsetYRange" min="-200" max="200" step="1" value="0" class="w-full">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs text-slate-300 mb-1">
+                        <label for="stampScaleRange">Skala Ukuran Stempel</label>
+                        <span id="stampScaleVal" class="text-emerald-400 font-semibold">1.0x</span>
+                    </div>
+                    <input type="range" id="stampScaleRange" min="0.6" max="1.6" step="0.05" value="1.0" class="w-full">
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs text-slate-300 mb-1">
+                        <label for="mapScaleRange">Ukuran Peta Mini</label>
+                        <span id="mapScaleVal" class="text-emerald-400 font-semibold">1.0x</span>
+                    </div>
+                    <input type="range" id="mapScaleRange" min="0.5" max="1.6" step="0.05" value="1.0" class="w-full">
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs text-slate-300 mb-1">
+                        <label for="mapOpacityRange">Transparansi Peta Mini</label>
+                        <span id="mapOpacityVal" class="text-emerald-400 font-semibold">70%</span>
+                    </div>
+                    <input type="range" id="mapOpacityRange" min="0.1" max="1.0" step="0.05" value="0.7" class="w-full">
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs text-slate-300 mb-1">
+                        <label for="bannerOpacityRange">Transparansi Banner Biru Bawah</label>
+                        <span id="bannerOpacityVal" class="text-blue-400 font-semibold">70%</span>
+                    </div>
+                    <input type="range" id="bannerOpacityRange" min="0.1" max="1.0" step="0.05" value="0.7" class="w-full">
+                </div>
+            </div>
+
+            <!-- UNDUH -->
+            <button id="downloadBtn" disabled
+                class="w-full mt-2 bg-emerald-500 text-slate-950 font-bold py-3 px-4 rounded-xl shadow-lg hover:bg-emerald-400 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                Unduh Foto TimeMark
+            </button>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="flex flex-col items-center justify-center bg-slate-900/60 border border-slate-700 rounded-2xl p-4 relative min-h-[380px]">
+            <p id="placeholderText" class="text-slate-500 text-sm text-center px-4">
+                Silakan unggah foto terlebih dahulu untuk melihat preview stempel Absen Masuk.
+            </p>
+            <canvas id="photoCanvas" class="max-w-full h-auto rounded-lg shadow-md hidden"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    const $ = id => document.getElementById(id);
+
+    const imageInput = $('imageInput');
+    const inputStatus = $('inputStatus');
+    const inputTime = $('inputTime');
+    const inputDate = $('inputDate');
+    const autoDatePreview = $('autoDatePreview');
+
+    const btnModeMasuk = $('btnModeMasuk');
+    const btnModePulang = $('btnModePulang');
+    const pulangPanel = $('pulangPanel');
+    const inputDutyStart = $('inputDutyStart');
+    const inputDutyEnd = $('inputDutyEnd');
+    const workDurationPreview = $('workDurationPreview');
+
+    const inputLocation1 = $('inputLocation1');
+    const inputLocation2 = $('inputLocation2');
+    const inputLocation3 = $('inputLocation3');
+    const inputLocation4 = $('inputLocation4');
+    const inputFooterText = $('inputFooterText');
+
+    const badgeColor = $('badgeColor');
+    const logoColor = $('logoColor');
+
+    const showMiniMap = $('showMiniMap');
+    const mapLabelInput = $('mapLabelInput');
+    const customMapInput = $('customMapInput');
+    const customMapStatus = $('customMapStatus');
+    const resetMapBtn = $('resetMapBtn');
+
+    const showSideCode = $('showSideCode');
+    const inputSideCode = $('inputSideCode');
+
+    const offsetXRange = $('offsetXRange');
+    const offsetYRange = $('offsetYRange');
+    const offsetXVal = $('offsetXVal');
+    const offsetYVal = $('offsetYVal');
+    const stampScaleRange = $('stampScaleRange');
+    const stampScaleVal = $('stampScaleVal');
+    const mapScaleRange = $('mapScaleRange');
+    const mapScaleVal = $('mapScaleVal');
+    const mapOpacityRange = $('mapOpacityRange');
+    const mapOpacityVal = $('mapOpacityVal');
+    const bannerOpacityRange = $('bannerOpacityRange');
+    const bannerOpacityVal = $('bannerOpacityVal');
+
+    const downloadBtn = $('downloadBtn');
+    const canvas = $('photoCanvas');
+    const placeholderText = $('placeholderText');
+    const ctx = canvas.getContext('2d');
+
+    let uploadedImage = null;
+    let customMapImage = null;
+    let originalFileSize = 0;
+    let currentAbsenMode = 'masuk';
+
+    // Update tampilan tombol mode Absen Masuk / Absen Pulang
+    function setAbsenMode(mode) {
+        currentAbsenMode = mode;
+
+        if (mode === 'masuk') {
+            inputStatus.value = 'Absen Masuk';
+            badgeColor.value = '#009a29';
+            pulangPanel.classList.add('hidden');
+
+            btnModeMasuk.className = 'py-2.5 px-3 rounded-xl text-sm font-bold border transition bg-[#009a29] border-emerald-400 text-white shadow-md';
+            btnModePulang.className = 'py-2.5 px-3 rounded-xl text-sm font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:border-blue-500 hover:text-blue-400';
+        } else {
+            inputStatus.value = 'Absen Pulang';
+            badgeColor.value = '#2563eb';
+            pulangPanel.classList.remove('hidden');
+
+            if (!inputDutyEnd.value.trim() && inputTime.value.trim()) {
+                inputDutyEnd.value = inputTime.value;
+            }
+
+            btnModePulang.className = 'py-2.5 px-3 rounded-xl text-sm font-bold border transition bg-[#2563eb] border-blue-400 text-white shadow-md';
+            btnModeMasuk.className = 'py-2.5 px-3 rounded-xl text-sm font-bold border transition bg-slate-900 border-slate-700 text-slate-300 hover:border-emerald-500 hover:text-emerald-400';
+        }
+
+        updateLabels();
+        if (uploadedImage) drawCanvas();
+    }
+
+    btnModeMasuk.addEventListener('click', () => setAbsenMode('masuk'));
+    btnModePulang.addEventListener('click', () => setAbsenMode('pulang'));
+
+    // Format tanggal lengkap Indonesia: "Selasa, 22 Desember 2026"
+    function getFullIndonesianDate(dateStr) {
+        if (!dateStr) return '';
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return dateStr;
+
+        const year = Number(parts[0]);
+        const month = Number(parts[1]) - 1;
+        const day = Number(parts[2]);
+        const dateObj = new Date(year, month, day);
+        if (isNaN(dateObj.getTime())) return dateStr;
+
+        const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const months = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        return `${days[dateObj.getDay()]}, ${day} ${months[month]} ${year}`;
+    }
+
+    // Format 4 digit angka ke HH:MM
+    function formatTimeInput(value) {
+        const digits = String(value ?? '').replace(/\D/g, '').slice(0, 4);
+        if (digits.length === 4) return `${digits.slice(0, 2)}:${digits.slice(2, 4)}`;
+        if (digits.length > 2) return `${digits.slice(0, 2)}:${digits.slice(2)}`;
+        return digits;
+    }
+
+    // Generate kode verifikasi acak (14 karakter huruf kapital & angka)
+    function generateRandomSideCode(length = 14) {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let result = '';
+        if (window.crypto && window.crypto.getRandomValues) {
+            const bytes = new Uint8Array(length);
+            window.crypto.getRandomValues(bytes);
+            for (let i = 0; i < length; i++) {
+                result += chars[bytes[i] % chars.length];
+            }
+            return result;
+        }
+        for (let i = 0; i < length; i++) {
+            result += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return result;
+    }
+
+    function applyRandomSideCode(redraw = true) {
+        inputSideCode.value = generateRandomSideCode(14);
+        if (redraw && uploadedImage) {
+            drawCanvas();
+        }
+    }
+
+    // Generate kode awal saat halaman dimuat agar sistem selalu punya kode aktif
+    inputSideCode.value = generateRandomSideCode(14);
+
+    // Parse 4 digit HHMM ke total menit (validasi jam 00-23, menit 00-59)
+    function parseTimeToMinutes(value) {
+        const digits = String(value ?? '').replace(/\D/g, '');
+        if (digits.length < 3) return null;
+        const padded = digits.padStart(4, '0').slice(0, 4);
+        const hh = Number(padded.slice(0, 2));
+        const mm = Number(padded.slice(2, 4));
+        if (hh > 23 || mm > 59) return null;
+        return hh * 60 + mm;
+    }
+
+    // Hitung durasi kerja otomatis dari jam mulai & selesai (mendukung lintas hari)
+    function calculateWorkDuration(startVal, endVal) {
+        const startMin = parseTimeToMinutes(startVal);
+        const endMin = parseTimeToMinutes(endVal);
+        if (startMin === null || endMin === null) return null;
+
+        let diff = endMin - startMin;
+        if (diff < 0) diff += 24 * 60;
+
+        const hours = Math.floor(diff / 60);
+        const minutes = diff % 60;
+        return { hours, minutes, totalMinutes: diff };
+    }
+
+    async function waitForFonts() {
+        if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+        }
+    }
+
+    // Helper menggambar kotak rounded
+    function roundRectPath(x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+    }
+
+    // Upload Foto Utama
+    imageInput.addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+
+        originalFileSize = file.size;
+        const reader = new FileReader();
+        reader.onload = function (event) {
+            const img = new Image();
+            img.onload = async function () {
+                uploadedImage = img;
+                if (showSideCode.checked) {
+                    applyRandomSideCode(false);
+                }
+                placeholderText.classList.add('hidden');
+                canvas.classList.remove('hidden');
+                downloadBtn.disabled = false;
+                await waitForFonts();
+                drawCanvas();
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Upload Screenshot Peta Mini Kustom
+    customMapInput.addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+            const img = new Image();
+            img.onload = async function () {
+                customMapImage = img;
+                customMapStatus.textContent = `Peta kustom: ${file.name}`;
+                resetMapBtn.classList.remove('hidden');
+                if (uploadedImage) drawCanvas();
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    resetMapBtn.addEventListener('click', function () {
+        customMapImage = null;
+        customMapInput.value = '';
+        customMapStatus.textContent = 'Default: Peta ilustrasi vektor';
+        resetMapBtn.classList.add('hidden');
+        if (uploadedImage) drawCanvas();
+    });
+
+    // Update label & redraw saat input berubah
+    const allInputs = [
+        inputStatus, inputTime, inputDate,
+        inputDutyStart, inputDutyEnd,
+        inputLocation1, inputLocation2, inputLocation3, inputLocation4,
+        inputFooterText, badgeColor, logoColor,
+        showMiniMap, mapLabelInput, showSideCode,
+        offsetXRange, offsetYRange, stampScaleRange, mapScaleRange, mapOpacityRange, bannerOpacityRange
+    ];
+
+    allInputs.forEach(el => {
+        el.addEventListener('input', async () => {
+            updateLabels();
+            if (uploadedImage) {
+                await waitForFonts();
+                drawCanvas();
+            }
+        });
+    });
+
+    function updateLabels() {
+        autoDatePreview.textContent = getFullIndonesianDate(inputDate.value);
+        offsetXVal.textContent = `${offsetXRange.value} px`;
+        offsetYVal.textContent = `${offsetYRange.value} px`;
+        stampScaleVal.textContent = `${Number(stampScaleRange.value).toFixed(2)}x`;
+        mapScaleVal.textContent = `${Number(mapScaleRange.value).toFixed(2)}x`;
+        mapOpacityVal.textContent = `${Math.round(Number(mapOpacityRange.value) * 100)}%`;
+        bannerOpacityVal.textContent = `${Math.round(Number(bannerOpacityRange.value) * 100)}%`;
+
+        const duration = calculateWorkDuration(inputDutyStart.value, inputDutyEnd.value);
+        if (duration) {
+            workDurationPreview.textContent = `Kerja: ${duration.hours} h ${duration.minutes} mnt`;
+        } else {
+            workDurationPreview.textContent = 'Kerja: -';
+        }
+    }
+
+    // Gambar Peta Mini (Kiri Atas)
+    function drawMiniMapBox(scale) {
+        if (!showMiniMap.checked) return;
+
+        const mScale = Number(mapScaleRange.value);
+        const mOpacity = Number(mapOpacityRange.value);
+        const boxW = 215 * scale * mScale;
+        const boxH = 225 * scale * mScale;
+        const x = 18 * scale;
+        const y = 18 * scale;
+        const r = 10 * scale;
+
+        ctx.save();
+        ctx.globalAlpha = mOpacity;
+        roundRectPath(x, y, boxW, boxH, r);
+        ctx.clip();
+
+        if (customMapImage) {
+            ctx.drawImage(customMapImage, x, y, boxW, boxH);
+        } else {
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(x, y, boxW, boxH);
+
+            ctx.fillStyle = '#f2ede4';
+            ctx.beginPath();
+            ctx.moveTo(x, y + boxH * 0.72);
+            ctx.quadraticCurveTo(x + boxW * 0.35, y + boxH * 0.68, x + boxW * 0.62, y + boxH * 0.56);
+            ctx.quadraticCurveTo(x + boxW * 0.85, y + boxH * 0.44, x + boxW, y + boxH * 0.42);
+            ctx.lineTo(x + boxW, y + boxH);
+            ctx.lineTo(x, y + boxH);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.save();
+            ctx.strokeStyle = '#8ad4f5';
+            ctx.lineWidth = Math.max(2, 4 * scale * mScale);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x + boxW * 0.06, y);
+            ctx.bezierCurveTo(
+                x + boxW * 0.16, y + boxH * 0.08,
+                x + boxW * 0.34, y + boxH * 0.02,
+                x + boxW * 0.31, y + boxH * 0.25
+            );
+            ctx.bezierCurveTo(
+                x + boxW * 0.36, y + boxH * 0.32,
+                x + boxW * 0.44, y + boxH * 0.42,
+                x + boxW * 0.42, y + boxH * 0.58
+            );
+            ctx.bezierCurveTo(
+                x + boxW * 0.41, y + boxH * 0.74,
+                x + boxW * 0.43, y + boxH * 0.86,
+                x + boxW * 0.41, y + boxH
+            );
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x + boxW * 0.12, y + boxH);
+            ctx.quadraticCurveTo(x + boxW * 0.28, y + boxH * 0.90, x + boxW * 0.41, y + boxH * 0.96);
+            ctx.stroke();
+            ctx.restore();
+
+            const drawRoads = (strokeStyle, lineWidth) => {
+                ctx.strokeStyle = strokeStyle;
+                ctx.lineWidth = lineWidth;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                ctx.beginPath();
+                ctx.moveTo(x + boxW * 0.41, y);
+                ctx.lineTo(x + boxW * 0.14, y + boxH * 0.65);
+
+                ctx.moveTo(x + boxW * 0.46, y + boxH * 0.62);
+                ctx.lineTo(x + boxW * 0.76, y);
+
+                ctx.moveTo(x, y + boxH * 0.55);
+                ctx.lineTo(x + boxW * 0.41, y + boxH * 0.76);
+
+                ctx.moveTo(x + boxW * 0.10, y + boxH * 0.52);
+                ctx.lineTo(x + boxW * 0.29, y + boxH * 0.22);
+
+                ctx.moveTo(x + boxW * 0.55, y + boxH * 0.26);
+                ctx.lineTo(x + boxW * 0.65, y + boxH * 0.34);
+                ctx.quadraticCurveTo(x + boxW * 0.78, y + boxH * 0.25, x + boxW, y + boxH * 0.24);
+
+                ctx.moveTo(x + boxW * 0.94, y + boxH);
+                ctx.quadraticCurveTo(x + boxW * 0.92, y + boxH * 0.80, x + boxW, y + boxH * 0.74);
+
+                ctx.stroke();
+            };
+
+            drawRoads('#d0d5dd', Math.max(3, 6.5 * scale * mScale));
+            drawRoads('#ffffff', Math.max(2, 4.5 * scale * mScale));
+
+            ctx.save();
+            ctx.translate(x + boxW * 0.67, y + boxH * 0.23);
+            ctx.rotate(-1.12);
+            ctx.fillStyle = '#5f6368';
+            ctx.font = `600 ${Math.round(9.5 * scale * mScale)}px Inter, sans-serif`;
+            ctx.textAlign = 'left';
+            ctx.fillText('Jl. Mitra 1', 0, 0);
+            ctx.restore();
+
+            const mapLabel = mapLabelInput.value.trim() || 'PT Gulbrar Technologies Indo';
+            ctx.fillStyle = '#70757a';
+            ctx.font = `500 ${Math.round(11.5 * scale * mScale)}px Inter, sans-serif`;
+            ctx.textAlign = 'center';
+            const line1 = mapLabel.includes('PT Gulbrar') ? 'PT Gulbrar' : mapLabel.split(' ').slice(0, 2).join(' ');
+            const line2 = mapLabel.includes('PT Gulbrar') ? 'Technologies Indo' : mapLabel.split(' ').slice(2).join(' ');
+            ctx.fillText(line1, x + boxW * 0.78, y + boxH * 0.42);
+            if (line2) {
+                ctx.fillText(line2, x + boxW * 0.69, y + boxH * 0.50);
+            }
+
+            const pinX = x + boxW * 0.48;
+            const pinY = y + boxH * 0.51;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(pinX, pinY);
+            ctx.arc(pinX, pinY, 46 * scale * mScale, 1.38, 2.38);
+            ctx.closePath();
+            const grad = ctx.createRadialGradient(pinX, pinY, 2, pinX, pinY, 46 * scale * mScale);
+            grad.addColorStop(0, 'rgba(0, 225, 110, 0.85)');
+            grad.addColorStop(0.65, 'rgba(40, 235, 130, 0.42)');
+            grad.addColorStop(1, 'rgba(40, 235, 130, 0.0)');
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.restore();
+
+            const pSize = 14 * scale * mScale;
+            ctx.save();
+            ctx.fillStyle = '#0084ff';
+            ctx.beginPath();
+            ctx.arc(pinX, pinY, 2.5 * scale * mScale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#0084ff';
+            ctx.beginPath();
+            ctx.arc(pinX, pinY - pSize * 1.15, pSize * 0.68, Math.PI * 0.85, Math.PI * 0.15, false);
+            ctx.lineTo(pinX, pinY);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(pinX, pinY - pSize * 1.15, pSize * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            const gSize = Math.round(17 * scale * mScale);
+            ctx.font = `600 ${gSize}px Inter, sans-serif`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'bottom';
+            const gX = x + 9 * scale * mScale;
+            const gY = y + boxH - 8 * scale * mScale;
+            const gLetters = [
+                ['G', '#4285F4'], ['o', '#EA4335'], ['o', '#FBBC05'],
+                ['g', '#4285F4'], ['l', '#34A853'], ['e', '#EA4335']
+            ];
+            let currX = gX;
+            gLetters.forEach(([ch, col]) => {
+                ctx.fillStyle = col;
+                ctx.fillText(ch, currX, gY);
+                currX += ctx.measureText(ch).width;
+            });
+        }
+
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = mOpacity;
+        roundRectPath(x, y, boxW, boxH, r);
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = Math.max(1.5, 2 * scale);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    // Logo Timemark Kanan Atas
+    function drawTopRightLogo(w, scale) {
+        const rightMargin = w - 22 * scale;
+        const logoY = 38 * scale;
+        const logoSize = Math.round(24 * scale);
+
+        ctx.save();
+        ctx.font = `800 ${logoSize}px Inter, sans-serif`;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'alphabetic';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+        ctx.shadowBlur = 4 * scale;
+
+        if (logoColor.value === 'dual') {
+            const markWidth = ctx.measureText('mark').width;
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillText('Time', rightMargin - markWidth, logoY);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('mark', rightMargin, logoY);
+        } else {
+            ctx.fillStyle = logoColor.value === 'yellow' ? '#fbbf24' : '#ffffff';
+            ctx.fillText('Timemark', rightMargin, logoY);
+        }
+
+        ctx.font = `500 ${Math.round(14 * scale)}px Inter, sans-serif`;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.fillText('Foto 100% akurat', rightMargin, logoY + 20 * scale);
+        ctx.restore();
+    }
+
+    // Watermark Vertikal Kanan
+    function drawSideCode(w, h, scale) {
+        if (!showSideCode.checked) return;
+
+        const sideText = `${inputSideCode.value.trim()}   Timemark Verified`;
+        ctx.save();
+        ctx.translate(w - 10 * scale, h * 0.45);
+        ctx.rotate(-Math.PI / 2);
+        ctx.font = `600 ${Math.round(14 * scale)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+        ctx.shadowBlur = 3 * scale;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.fillText(sideText, 0, 0);
+        ctx.restore();
+    }
+
+    // Gambar Banner Biru Bawah Khusus Absen Pulang (Bertugas & Kerja)
+    function drawPulangBottomBanner(w, h, scale) {
+        // Samakan proporsi ukuran teks & tinggi banner dengan stempel Absen Masuk
+        const sizeFactor = 0.65;
+        const bannerH = 74 * scale * sizeFactor;
+        const bannerY = h - bannerH;
+        const bannerColor = badgeColor.value === '#009a29' ? '#1d76ff' : badgeColor.value;
+        const bannerOpacity = Number(bannerOpacityRange.value);
+
+        ctx.save();
+        ctx.globalAlpha = bannerOpacity;
+        ctx.fillStyle = bannerColor;
+        ctx.fillRect(0, bannerY, w, bannerH);
+
+        const padX = 18 * scale;
+        const labelFontSize = Math.round(20 * scale * sizeFactor);
+        const valueFontSize = Math.round(35 * scale * sizeFactor);
+        const unitFontSize = Math.round(21 * scale * sizeFactor);
+
+        const startFormatted = formatTimeInput(inputDutyStart.value) || '--:--';
+        const endFormatted = formatTimeInput(inputDutyEnd.value) || '--:--';
+        const dutyText = `${startFormatted} - ${endFormatted}`;
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.font = `500 ${labelFontSize}px Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('Bertugas', padX, bannerY + 6 * scale * sizeFactor);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 ${valueFontSize}px 'Roboto Condensed', Inter, sans-serif`;
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(dutyText, padX, h - 6 * scale * sizeFactor);
+
+        const rightColX = w * 0.50;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.font = `500 ${labelFontSize}px Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('Kerja', rightColX, bannerY + 6 * scale * sizeFactor);
+
+        const duration = calculateWorkDuration(inputDutyStart.value, inputDutyEnd.value);
+        let curX = rightColX;
+        const baseY = h - 6 * scale * sizeFactor;
+
+        if (duration) {
+            const parts = [
+                { val: String(duration.hours), unit: 'h ' },
+                { val: String(duration.minutes), unit: 'mnt' }
+            ];
+            parts.forEach(p => {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `700 ${valueFontSize}px 'Roboto Condensed', Inter, sans-serif`;
+                ctx.textBaseline = 'bottom';
+                ctx.fillText(p.val, curX, baseY);
+                curX += ctx.measureText(p.val).width + 2 * scale * sizeFactor;
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                ctx.font = `500 ${unitFontSize}px Inter, sans-serif`;
+                ctx.fillText(p.unit, curX, baseY - 2 * scale * sizeFactor);
+                curX += ctx.measureText(p.unit).width + 3 * scale * sizeFactor;
+            });
+        } else {
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `700 ${valueFontSize}px 'Roboto Condensed', Inter, sans-serif`;
+            ctx.textBaseline = 'bottom';
+            ctx.fillText('-- h -- mnt', curX, baseY);
+        }
+
+        ctx.restore();
+        return bannerH;
+    }
+
+    // Fungsi Utama Menggambar Canvas
+    function drawCanvas() {
+        if (!uploadedImage) return;
+
+        const w = uploadedImage.naturalWidth;
+        const h = uploadedImage.naturalHeight;
+        canvas.width = w;
+        canvas.height = h;
+
+        const scale = Math.max(w, h) / 1000;
+        const sScale = Number(stampScaleRange.value);
+        const effScale = scale * sScale;
+
+        const offsetX = Number(offsetXRange.value) * scale;
+        const offsetY = Number(offsetYRange.value) * scale;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(uploadedImage, 0, 0, w, h);
+
+        drawMiniMapBox(scale);
+        drawTopRightLogo(w, scale);
+        drawSideCode(w, h, scale);
+
+        const isPulangMode = currentAbsenMode === 'pulang' || inputStatus.value.toLowerCase().includes('pulang');
+        const bottomBannerOffset = isPulangMode ? drawPulangBottomBanner(w, h, scale) : 0;
+
+        ctx.save();
+        ctx.translate(offsetX, offsetY);
+
+        const marginX = 18 * scale;
+        const bottomMargin = h - (22 * scale) - bottomBannerOffset;
+
+        const footerFontSize = Math.round(20 * effScale);
+        const addrFontSize = Math.round(24 * effScale);
+        const addrLineHeight = addrFontSize * 1.25;
+        const dateFontSize = Math.round(26 * effScale);
+
+        const addressLines = [
+            inputLocation1.value,
+            inputLocation2.value,
+            inputLocation3.value,
+            inputLocation4.value
+        ].filter(l => l.trim() !== '');
+
+        const footerY = bottomMargin;
+        const shieldSize = 18 * effScale;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
+        ctx.shadowBlur = 4 * effScale;
+
+        const sx = marginX + shieldSize * 0.5;
+        const sy = footerY - shieldSize * 0.42;
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.lineWidth = Math.max(1.5, 2 * effScale);
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - shieldSize * 0.45);
+        ctx.lineTo(sx + shieldSize * 0.42, sy - shieldSize * 0.28);
+        ctx.lineTo(sx + shieldSize * 0.36, sy + shieldSize * 0.2);
+        ctx.quadraticCurveTo(sx, sy + shieldSize * 0.55, sx, sy + shieldSize * 0.55);
+        ctx.quadraticCurveTo(sx, sy + shieldSize * 0.55, sx - shieldSize * 0.36, sy + shieldSize * 0.2);
+        ctx.lineTo(sx - shieldSize * 0.42, sy - shieldSize * 0.28);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(sx - shieldSize * 0.16, sy);
+        ctx.lineTo(sx - shieldSize * 0.03, sy + shieldSize * 0.14);
+        ctx.lineTo(sx + shieldSize * 0.2, sy - shieldSize * 0.14);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.font = `500 ${footerFontSize}px Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(inputFooterText.value, marginX + shieldSize * 1.35, footerY);
+        ctx.restore();
+
+        const addrBlockBottomY = footerY - footerFontSize * 1.65;
+        const addrBlockTopY = addrBlockBottomY - (Math.max(1, addressLines.length) - 1) * addrLineHeight - addrFontSize;
+        const dateY = addrBlockTopY - 12 * effScale;
+
+        const barX = marginX + 2 * effScale;
+        const barTopY = dateY - dateFontSize * 0.88;
+        const barBottomY = addrBlockBottomY + addrFontSize * 0.15;
+        ctx.fillStyle = badgeColor.value;
+        ctx.fillRect(barX, barTopY, Math.max(3, 5 * effScale), barBottomY - barTopY);
+
+        const textStartX = barX + 14 * effScale;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+        ctx.shadowBlur = 5 * effScale;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 ${dateFontSize}px Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(getFullIndonesianDate(inputDate.value), textStartX, dateY);
+
+        ctx.font = `600 ${addrFontSize}px Inter, sans-serif`;
+        addressLines.forEach((line, idx) => {
+            const ly = addrBlockBottomY - (addressLines.length - 1 - idx) * addrLineHeight;
+            ctx.fillText(line, textStartX, ly);
+        });
+        ctx.restore();
+
+        const boxHeight = 46 * effScale;
+        const boxY = barTopY - boxHeight - 14 * effScale;
+        const statusText = inputStatus.value.trim() || 'Absen Masuk';
+        const timeText = formatTimeInput(inputTime.value) || '--:--';
+
+        const statusFontSize = Math.round(21 * effScale);
+        const timeFontSize = Math.round(35 * effScale);
+
+        ctx.font = `700 ${statusFontSize}px Inter, sans-serif`;
+        const statusW = ctx.measureText(statusText).width + 20 * effScale;
+
+        ctx.font = `800 ${timeFontSize}px 'Roboto Condensed', Inter, sans-serif`;
+        const timeW = ctx.measureText(timeText).width + 24 * effScale;
+
+        const totalPillW = statusW + timeW + 10 * effScale;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+        ctx.shadowBlur = 8 * effScale;
+        roundRectPath(marginX, boxY, totalPillW, boxHeight, 8 * effScale);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.restore();
+
+        const innerPad = 5 * effScale;
+        const innerH = boxHeight - innerPad * 2;
+        roundRectPath(marginX + innerPad, boxY + innerPad, statusW, innerH, 5 * effScale);
+        ctx.fillStyle = badgeColor.value;
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 ${statusFontSize}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(statusText, marginX + innerPad + statusW / 2, boxY + boxHeight / 2 + 1 * effScale);
+
+        ctx.fillStyle = '#0d2b68';
+        ctx.font = `800 ${timeFontSize}px 'Roboto Condensed', Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(timeText, marginX + innerPad + statusW + timeW / 2 + 2 * effScale, boxY + boxHeight / 2 + 1 * effScale);
+
+        ctx.restore();
+    }
+
+    // Download Foto
+    downloadBtn.addEventListener('click', function () {
+        if (!uploadedImage) return;
+
+        try {
+            if (showSideCode.checked) {
+                applyRandomSideCode(true);
+            }
+            const outputMime = 'image/jpeg';
+            canvas.toBlob(blob => {
+                const url = blob ? URL.createObjectURL(blob) : canvas.toDataURL(outputMime, 0.85);
+                const link = document.createElement('a');
+                link.download = 'timemark-absensi.jpg';
+                link.href = url;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                if (blob) setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }, outputMime, 0.85);
+        } catch (err) {
+            console.error('Gagal mengunduh foto:', err);
+        }
+    });
+
+    updateLabels();
+</script>
+
+</body>
+</html>
